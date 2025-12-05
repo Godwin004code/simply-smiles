@@ -1,26 +1,67 @@
-@import "tailwindcss";
+@import "react-day-picker/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 0 0% 100%;
+  --foreground: 222 31% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 31% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 31% 10%;
+  --primary: 221 64% 33%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 223 40% 92%;
+  --secondary-foreground: 222 31% 12%;
+  --muted: 222 40% 96%;
+  --muted-foreground: 222 15% 42%;
+  --accent: 46 96% 54%;
+  --accent-foreground: 33 32% 18%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 222 24% 88%;
+  --input: 222 24% 88%;
+  --ring: 221 64% 33%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: 222 31% 8%;
+  --foreground: 0 0% 98%;
+  --card: 222 31% 10%;
+  --card-foreground: 0 0% 98%;
+  --popover: 222 31% 8%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 221 64% 62%;
+  --primary-foreground: 222 31% 8%;
+  --secondary: 222 31% 14%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 222 31% 16%;
+  --muted-foreground: 0 0% 80%;
+  --accent: 46 96% 60%;
+  --accent-foreground: 222 31% 12%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 222 24% 20%;
+  --input: 222 24% 20%;
+  --ring: 221 64% 62%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  @apply border-border;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-foreground antialiased;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+a {
+  @apply text-primary hover:text-primary/80 transition-colors;
+}
+
+.gradient-hero {
+  background: radial-gradient(circle at 20% 20%, rgba(246, 224, 94, 0.35), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(30, 58, 138, 0.12), transparent 35%),
+    linear-gradient(135deg, rgba(30, 58, 138, 0.06), rgba(250, 204, 21, 0.08));
 }
